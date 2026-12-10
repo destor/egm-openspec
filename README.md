@@ -5,7 +5,7 @@ brainstormed, specified, reviewed by fresh-context reviewers, broken into tasks,
 implemented task by task through a coder → reviewer → gate cycle, with the developer
 approving each step. Small tasks and bug fixes have a shorter flow.
 
-The skills live in [`.agents/skills/`](.agents/skills/). They are written for any agent
+The skills live in [`skills/`](skills/). They are written for any agent
 harness that loads skills and can start subagents; GitHub Copilot is the primary target.
 
 ## Contents
@@ -48,13 +48,20 @@ harness that loads skills and can start subagents; GitHub Copilot is the primary
    instead. The `sdd-` skills never create the `openspec/` root on their own. If your
    OpenSpec configuration installs skills globally, add `--scope project` to keep them in
    the project.
-4. **Skills:** unzip the `egm-openspec-skills-<version>.zip` from the
-   [latest release](https://github.com/destor/egm-openspec/releases/latest) in the
-   project's root, or copy this repository's `.agents/skills/` into the project's
-   `.agents/skills/`. Either way the skills land next to the `openspec-*` skills. GitHub Copilot, Codex and Cursor read that folder. Tools
-   that don't, such as Claude Code, need a link per skill in their own folder
-   (`.claude/skills/<skill>` → `../../.agents/skills/<skill>`), as `openspec init` creates for
-   its skills.
+4. **Skills:** from the [latest release](https://github.com/destor/egm-openspec/releases/latest),
+   unzip `egm-openspec-skills.zip` into the project's `.agents/skills/`, next to the
+   `openspec-*` skills:
+
+   ```sh
+   unzip egm-openspec-skills.zip -d .agents/skills
+   ```
+
+   GitHub Copilot, Codex and Cursor read that folder. Tools that don't, such as Claude
+   Code, need a link per skill in their own folder (`.claude/skills/<skill>` →
+   `../../.agents/skills/<skill>`), as `openspec init` creates for its skills. Each skill
+   is also released as its own zip (`sdd-epic.zip`, …) with the skill folder at the root,
+   for apps that import one skill at a time; files it uses from other skills are bundled
+   into it. From a clone, `scripts/build.sh` builds the same zips into `dist/`.
 5. **Subagents:** the review, orchestration and quick flows start subagents. In a harness
    without a subagent tool they stop and say so; they never fake a review in the same
    context.
@@ -259,7 +266,7 @@ the epic layer copies none of them.
 
 What an epic and a feature contain — sections, ids, statuses, which skill changes what,
 and the operations the skills use — is fixed in
-[`sdd-epic/format.md`](.agents/skills/sdd-epic/format.md). Where they are stored is the
+[`sdd-epic/format.md`](skills/sdd-epic/format.md). Where they are stored is the
 project's choice, in `sdd-config/backlog.md`:
 
 - **Local markdown** (default): everything under `docs/epics/<epic-id>/` — `epic.md`,
@@ -418,6 +425,14 @@ still work: `openspec status --change`, `openspec instructions`, `openspec valid
 ### Conventions
 
 - `sdd-` prefix: skills the developer runs. Internal helpers (`tdd`, `roles`) have no prefix.
+- One folder per skill in `skills/`; the `name` in a skill's frontmatter is its folder name.
+- Skills may link to each other's files with relative links (`../sdd-epic/format.md`). In
+  the repository and in an installed `.agents/skills/` they resolve as they are.
+  `scripts/build.sh` makes each built skill self-contained: files used from another skill
+  are copied into its `references/<skill>/` folder, links to another skill's `SKILL.md`
+  become that skill's name, and the build fails if any link in a built skill would point
+  outside it. A link that means "read this section of another skill" cannot be bundled
+  that way; copy the section instead.
 - Text taken from upstream projects is copied verbatim where possible, with a notice line
   naming the source and the changes, and the upstream licence next to it.
 

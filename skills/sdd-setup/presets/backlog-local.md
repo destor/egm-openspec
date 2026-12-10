@@ -58,9 +58,13 @@ change:
 Relative markdown links, `[text](relative/path.md)`, never `[[wikilinks]]`, so they work
 on GitHub, in editors and in Obsidian alike.
 
-- The brief's reference line: `[Feature map](feature-map.md) · [Features](features/) ·
-  [Review](epic-review.md) · [Progress](progress.md)`; with Views: obsidian, link
-  `features.base` instead of `features/`.
+- The brief's reference line (with Views: obsidian, link `features.base` instead of
+  `features/`):
+
+  ```markdown
+  [Feature map](feature-map.md) · [Features](features/) · [Review](epic-review.md) · [Progress](progress.md)
+  ```
+
 - A feature's epic reference: `Epic: [<epic title>](../epic.md)`.
 - In the feature map: `[<feature-id>](features/<feature-id>.md)`.
 

@@ -33,12 +33,20 @@ only in the conversation.
 
 ## Delegation
 
-Same rules as [`sdd-brainstorm`](../sdd-brainstorm/SKILL.md#delegation): spawn each
-reviewer with your harness's subagent tool as a general-purpose subagent, a new child per
-invocation, only the task text below, never this conversation. A reviewer that fails,
-times out or returns nothing did not review: retry once, then record it as `not run`. If
-your harness has no subagent tool, stop and say so: a review in the same context is not a
-Goldfish review.
+A Goldfish runs in a fresh context with no conversation history. Spawn each reviewer with
+your harness's subagent tool (GitHub Copilot: its native subagent tool, `agent` /
+`runSubagent` in VS Code; Claude Code: `Agent`; Codex: `spawn_agent`; Antigravity:
+`invoke_subagent`) as a general-purpose subagent, and tell it to read its lens file first.
+
+- Start a new child for every reviewer invocation, including repeat reviews. Never fork or
+  resume this conversation.
+- Pass only the task text below, with its explicit reading list. Do not forward the
+  conversation, private rationale, memory, or answers the target should explain.
+- Wait for each completion before synthesis. A reviewer that fails, times out or returns
+  nothing did not review: retry once, then record it as `not run`. Never simulate a child
+  or treat missing findings as a passing result.
+- If your harness has no subagent tool, stop and say so: a review in the same context is
+  not a Goldfish review.
 
 Research subagents (for open questions that need `research`, see
 [`format.md`](format.md#open-questions-who-answers)) follow the same rules. Give each the

@@ -30,11 +30,20 @@ must not do — and if shipping it alone would leave something a user or tester 
 
 ## Delegation
 
-Same rules as [`sdd-brainstorm`](../sdd-brainstorm/SKILL.md#delegation): spawn each
-reviewer with your harness's subagent tool as a general-purpose subagent, a new child per
-invocation, only the task text below, never this conversation. A reviewer that fails,
-times out or returns nothing did not review: retry once, then record it as `not run`. If
-your harness has no subagent tool, stop and say so.
+A Goldfish runs in a fresh context with no conversation history. Spawn each reviewer with
+your harness's subagent tool (GitHub Copilot: its native subagent tool, `agent` /
+`runSubagent` in VS Code; Claude Code: `Agent`; Codex: `spawn_agent`; Antigravity:
+`invoke_subagent`) as a general-purpose subagent, and tell it to read its lens file first.
+
+- Start a new child for every reviewer invocation, including repeat reviews. Never fork or
+  resume this conversation.
+- Pass only the task text below, with its explicit reading list. Do not forward the
+  conversation, private rationale, memory, or answers the target should explain.
+- Wait for each completion before synthesis. A reviewer that fails, times out or returns
+  nothing did not review: retry once, then record it as `not run`. Never simulate a child
+  or treat missing findings as a passing result.
+- If your harness has no subagent tool, stop and say so: a review in the same context is
+  not a Goldfish review.
 
 Research subagents answer open questions marked `needs: research` (see
 [`format.md`](../sdd-epic/format.md#open-questions-who-answers)) under the same rules.
@@ -236,13 +245,25 @@ questions**. Status stays `stub` until the acceptance gate.
 
 ### 5. Iterate
 
-Sort the findings into decisions, fixes and proposals as
-[`sdd-epic`](../sdd-epic/SKILL.md#4-iterate) does, and handle them the same way: name the
-2–3 that matter most, ask decisions one at a time, apply fixes, and put proposals to the
-user together for a yes or no — never write a proposal into a feature as decided. **Update
-feature** and **Write feature map** as needed, record the resolution, and keep the journal
-and resume current. A finding that changes the slicing (split, merge, reorder) → show the
-changed list and run the slicing gate again before continuing.
+1.  **Sort every finding** into one of three kinds before talking to the user:
+    - **Decision**: it changes the slicing, a feature's scope or acceptance criteria, the
+      order, or it needs knowledge only the user or a stakeholder has.
+    - **Fix**: it makes a feature or the map say accurately what was already decided — a
+      missing outcome reference, a dependency on a later wave that the user already
+      ordered differently, a criterion worded unclearly without changing what it tests.
+    - **Proposal**: a change that a reviewer, a person consulted in the session or you
+      suggest, and the user has not decided — a split, a merge, a new enabler, a different
+      criterion.
+
+    When unsure whether something is a fix or a proposal, it is a proposal.
+2.  Name the 2–3 findings that matter most. Ask decisions one at a time, most important
+    first. Apply fixes and list them in the review's **Resolution**. Put proposals to the
+    user together, in one message, each answerable with yes or no — never write a proposal
+    into a feature as decided.
+3.  **Update feature** and **Write feature map** as needed, record every finding's outcome
+    in the **Resolution**, and keep the journal and resume current.
+4.  A finding that changes the slicing (split, merge, reorder) → show the changed list and
+    run the slicing gate again before continuing.
 
 ### 6. Acceptance gate
 
