@@ -1,7 +1,7 @@
 ---
 name: sdd-brainstorm
 license: Apache-2.0
-description: Interactive ideation and brainstorming skill. Helps turn half-baked concepts into structured hypotheses via clarifying questions, fresh-context Goldfish review, and iterative refinement. Produces an OpenSpec change proposal that leads into sdd-create-spec. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me", "spar about", "brainstorm", or "sdd brainstorm".
+description: Interactive ideation and brainstorming skill. Helps turn half-baked concepts into structured hypotheses via clarifying questions, fresh-context Goldfish review, and iterative refinement. Produces an OpenSpec change proposal that leads into sdd-create-spec. Can start from a ready feature note written by sdd-epic-to-features. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me", "spar about", "brainstorm", or "sdd brainstorm".
 ---
 
 # SDD Brainstorm: Interactive Multi-Lens Ideation & Refinement
@@ -130,7 +130,9 @@ otherwise do not mention them.
 1.  **Check for Concept Foundation & Author Identity**: Verify if the user provided an initial
     feature idea or concept prompt. If missing, prompt the user to describe what
     they want to brainstorm. Resolve `Author` from `git config user.name`,
-    then `GIT_AUTHOR_NAME`; if neither is set, ask in chat.
+    then `GIT_AUTHOR_NAME`; if neither is set, ask in chat. If the user names a
+    feature (`<epic-id>/<feature-id>`, a feature file path, or a work item), follow
+    [Starting from a feature](#starting-from-a-feature) first.
 2.  **Iterative Problem Drilling (Multi-Turn Chat)**: Do **NOT** rush into
     launching subagents after a single response. Continue asking targeted,
     open-ended clarifying questions across multiple chat turns as needed until
@@ -152,7 +154,21 @@ otherwise do not mention them.
     surface the unresolved blockers explicitly and ask the user whether to
     continue, pivot scope, or abandon the session.
 
-3.  **Readiness Checkpoint Gate (Single-Select)**: Once a clear foundation is
+3.  **Size Check**: Before the readiness gate, check whether the hypothesis is
+    one change. It is not when it holds two or more outcomes that could ship and
+    be used separately, or when it would clearly need more than three phases of
+    tasks. Then say so and present one single-select gate:
+    *   **Option 0: `Narrow to one part now`**: The user picks the part to
+        brainstorm; record the rest under Out-of-Scope Non-Goals in
+        `brainstorm.md` with "separate change".
+    *   **Option 1: `Treat it as an epic (sdd-epic)`**: Stop and invoke
+        [`sdd-epic`](../sdd-epic/SKILL.md) with what was learned so far. When
+        the session started from a feature, offer
+        [`sdd-epic-to-features`](../sdd-epic-to-features/SKILL.md) instead, to
+        split the feature.
+    *   **Option 2: `Keep it as one change`**: Record the user's reason in
+        `brainstorm.md` under Key Decisions.
+4.  **Readiness Checkpoint Gate (Single-Select)**: Once a clear foundation is
     established, summarize the anchored working hypothesis in 2-3 sentences and
     propose a kebab-case change id. Present an explicit single-select
     confirmation gate (using a structured question tool if your harness has
@@ -168,8 +184,45 @@ otherwise do not mention them.
         feedback into the hypothesis, and re-present the readiness gate when
         ready.
 
-4.  **Proceed to Step 2 ONLY** after Option 0 is confirmed. Do NOT write the
+5.  **Proceed to Step 2 ONLY** after Option 0 is confirmed. Do NOT write the
     change or spawn subagents before this gate confirms readiness.
+
+### Starting from a feature
+
+A feature written by [`sdd-epic-to-features`](../sdd-epic-to-features/SKILL.md)
+is approved input. Its content and statuses are in
+[`format.md`](../sdd-epic/format.md); where it lives and how to read and update
+it are in the project's backlog file (see
+[`format.md`](../sdd-epic/format.md#where-things-are-stored)). Operations are
+named in **bold**.
+
+1.  **Status**: **Read feature** and check its status.
+    *   `ready` → continue.
+    *   `stub` → stop. The feature has no accepted acceptance criteria. Point to
+        `sdd-epic-to-features <epic-id>`.
+    *   `brainstorming`, `specified` or `done` → stop. The change named on the
+        feature already exists; point to it.
+    *   `dropped` → stop and show the reason in its `## Dropped` section.
+2.  **Dependencies**: if a feature in `depends_on` is not `done`, name it and ask
+    whether to continue anyway. Building on unfinished work is the user's call.
+3.  **Read** the feature and **Read epic**: outcomes, constraints, non-goals
+    and open questions. Do not re-ask what they settle. In Step 1, present a
+    scope summary built from them and ask only what is still open: the note's
+    open questions that need the user, and what the codebase raises.
+4.  **Scope beyond the feature**: when the session wants something the feature's
+    acceptance criteria and outcome contribution do not cover, say so. The
+    user decides: take it into this change (it is recorded in the proposal;
+    the feature stays as the seed), or leave it for `sdd-epic-to-features` as a
+    separate feature.
+5.  **Change id**: propose the feature id at the readiness gate.
+6.  **After Step 2 creates the change**: **Set feature status**
+    `brainstorming` and **Link feature to change**, and nothing else (see
+    [`format.md`](../sdd-epic/format.md#who-edits-a-feature)). Add
+    `* **Feature:** <reference to the feature>` under the Proposal line of
+    `brainstorm.md`.
+7.  **Goldfish reading list**: in Step 3, add the feature and the epic brief to
+    each reviewer's reading list, as the backlog file's **Reviewer access**
+    says, with the read-only commands it allows.
 
 ### Step 2: Write the Proposal
 

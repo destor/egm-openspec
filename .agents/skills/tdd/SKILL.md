@@ -30,7 +30,7 @@ In an OpenSpec change, the pre-agreed seams are the **Testing** decision in `des
 
 ### Seam registry (large repositories)
 
-In a large repository, seams are recorded per area so every change uses the same ones. The project's agent instructions name the registry, for example `Seam registry: docs/testing/seams/index.md`. The index maps paths to area files; each area file names its seams and the boundaries tests may fake:
+In a large repository, seams are recorded per area so every change uses the same ones. The project's configuration names the registry: the **Seam registry** setting in `sdd-config/README.md`, or a `Seam registry: <path>` line in the agent instructions of a project without `sdd-config/` (for example `docs/testing/seams/index.md`). The index maps paths to area files; each area file names its seams and the boundaries tests may fake:
 
 | Path | Seam file |
 | --- | --- |

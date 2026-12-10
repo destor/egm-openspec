@@ -13,6 +13,7 @@ harness that loads skills and can start subagents; GitHub Copilot is the primary
 - [Setup](#setup)
 - [Skills](#skills)
 - [Feature flow](#feature-flow)
+- [Epic flow](#epic-flow)
 - [Small task and bug flow](#small-task-and-bug-flow)
 - [Testing](#testing)
 - [Keeping specs and code in step](#keeping-specs-and-code-in-step)
@@ -44,22 +45,35 @@ harness that loads skills and can start subagents; GitHub Copilot is the primary
 3. **OpenSpec in the project:** `openspec init --tools <tool>` (for example
    `github-copilot`) creates the `openspec/` root and writes the `openspec-*` skills to
    `.agents/skills/`. In a project that already uses OpenSpec, run `openspec update`
-   instead. The `sdd-` skills never create the `openspec/` root on their own.
-4. **Skills:** copy this repository's `.agents/skills/` into the project's `.agents/skills/`,
-   next to the `openspec-*` skills. GitHub Copilot, Codex and Cursor read that folder. Tools
+   instead. The `sdd-` skills never create the `openspec/` root on their own. If your
+   OpenSpec configuration installs skills globally, add `--scope project` to keep them in
+   the project.
+4. **Skills:** unzip the `egm-openspec-skills-<version>.zip` from the
+   [latest release](https://github.com/destor/egm-openspec/releases/latest) in the
+   project's root, or copy this repository's `.agents/skills/` into the project's
+   `.agents/skills/`. Either way the skills land next to the `openspec-*` skills. GitHub Copilot, Codex and Cursor read that folder. Tools
    that don't, such as Claude Code, need a link per skill in their own folder
    (`.claude/skills/<skill>` → `../../.agents/skills/<skill>`), as `openspec init` creates for
    its skills.
 5. **Subagents:** the review, orchestration and quick flows start subagents. In a harness
    without a subagent tool they stop and say so; they never fake a review in the same
    context.
-6. **Project instructions** (`AGENTS.md`, Copilot instructions or equivalent), as needed:
+6. **Project configuration:** run `sdd-setup` once. It writes `sdd-config/` and adds a
+   short pointer to it in `AGENTS.md` (or `CLAUDE.md`):
 
    ```text
-   Seam registry: docs/testing/seams/index.md
+   sdd-config/
+     README.md     settings: backlog, seam registry
+     backlog.md    where epics, features, reviews and progress live, and how the skills
+                   read and write them — from a preset, then edited to the project's
+                   conventions
    ```
 
-   The seam registry is recommended for large repositories (see [Testing](#testing)).
+   The skills do not choose tools on their own: the backlog file names them. Presets ship
+   for local markdown (the default without `sdd-config/`) and Azure DevOps on the Scrum
+   process; for another tracker, `sdd-setup` writes the backlog file from your
+   description. The seam registry is recommended for large repositories (see
+   [Testing](#testing)).
 
 ### Suggested tools
 
@@ -77,6 +91,9 @@ are OpenSpec mechanics.
 
 | Skill | Run by | Purpose |
 | --- | --- | --- |
+| `sdd-setup` | developer | Configure the project: write `sdd-config/` (backlog store and conventions, seam registry) and the pointer in `AGENTS.md` |
+| `sdd-epic` | developer | Define an epic: outcomes, stakeholders, constraints, non-goals; review and agree the brief |
+| `sdd-epic-to-features` | developer | Slice an agreed epic into features, one wave at a time, as seeds for `sdd-brainstorm` |
 | `sdd-brainstorm` | developer | Stress-test an idea, write the OpenSpec proposal, review it with fresh-context reviewers |
 | `sdd-create-spec` | developer | Write the spec deltas and design, one approved artifact at a time |
 | `sdd-review` | developer | Fresh-context review gate: `spec` mode before tasks, `tasks` mode before implementation |
@@ -216,6 +233,127 @@ developer's manual checks, then archive (main specs updated, change moved to the
 `tasks.md` checkboxes are the only task state, so a run can resume. `progress.md` in the
 change is an append-only journal of the run.
 
+## Epic flow
+
+Work too big for one OpenSpec change starts one level higher. The epic layer holds only
+what exists before a change: why the epic exists, the outcomes that end it, how it is split
+into features and in which order, and the questions that wait on people outside the
+session. Once a feature has a change, OpenSpec owns its requirements, design and tasks;
+the epic layer copies none of them.
+
+```text
+ sdd-epic ──► epic brief + review + progress        (interview, Goldfish review, agree)
+        │
+        ▼
+ sdd-epic-to-features ──► feature map + features    (one wave at a time:
+        │                                            slice, detail, review, accept)
+        ▼
+ sdd-brainstorm <feature> ──► OpenSpec change       (seeded from the feature)
+        │
+        ▼
+ feature flow as above; status updated at tasks approval and at archive
+        │
+        ▼
+ sdd-epic-to-features again for the next wave, learning from the changes so far
+```
+
+What an epic and a feature contain — sections, ids, statuses, which skill changes what,
+and the operations the skills use — is fixed in
+[`sdd-epic/format.md`](.agents/skills/sdd-epic/format.md). Where they are stored is the
+project's choice, in `sdd-config/backlog.md`:
+
+- **Local markdown** (default): everything under `docs/epics/<epic-id>/` — `epic.md`,
+  `epic-review.md`, `progress.md`, `feature-map.md`, `features-review.md`,
+  `features/<feature-id>.md`.
+- **Azure DevOps (Scrum)**: the brief is an Epic work item and each feature a child
+  Feature work item, with status in State and tags, dependencies as Predecessor links and
+  acceptance criteria in the Acceptance Criteria field. The review, progress and feature
+  map stay in the repo by default, where fresh-context reviewers and resuming sessions read
+  them as files; a documented variant moves them to the project wiki. A customer's own
+  conventions (area and iteration paths, tags, how waves and sizes are recorded) are a
+  table in the backlog file.
+
+Epic work runs over many sessions while stakeholders answer. Both skills keep a shared
+**progress** record per epic: a **Resume** (where the work stands, what is next, what waits
+on whom, open proposals, and what the agent noticed but has not raised) rewritten at every
+gate and pause, and an append-only **journal**. A new session — in any harness — continues
+from the stored brief and the resume without re-asking what is settled.
+
+### Define — `sdd-epic`
+
+- Interviews the user one open-ended question per turn: the problem, who has it, why now,
+  users and stakeholders (and who speaks for those not in the session), measurable
+  outcomes with baseline and target, constraints including security and privacy, and
+  non-goals.
+- Looks facts up instead of asking: in the existing specs, changes, other epics, docs and
+  open tickets, or through research subagents for outside documentation. It does not read
+  source code — an epic may come before any code, and what it needs to know belongs in the
+  specs; technical questions the specs cannot answer go to a person who knows. Decisions
+  stay with the user; questions for people outside the session stay open with their
+  owner.
+- Checks size both ways: one outcome that one change can deliver goes to `sdd-brainstorm`;
+  outcomes that could be pursued separately become separate epics.
+- Saves the draft brief early, as soon as the problem can be named, and updates it and the
+  journal after each answer.
+- Completes the brief with numbered outcomes (`O1`, `O2`, …) and runs Goldfish reviewers in
+  parallel: value and stakeholders, measurable outcomes, security/privacy/compliance, and
+  contrarian/YAGNI. They read the brief and the project's specs and tickets, not code, and
+  also flag the user's own decisions when their lens shows one to be wrong.
+- Sorts the findings into decisions (asked one at a time), fixes (applied) and proposals
+  (put to the user together for a yes or no, never written in as decided). Before the
+  agreement gate it lists the session's decisions and what each open question blocks, for
+  the user to check.
+- Ends with an agreement gate. `sdd-epic-to-features` refuses an epic that is not agreed.
+  Revising the brief later returns it to draft until it is agreed again; closing records
+  for each outcome whether it was met.
+
+### Slice — `sdd-epic-to-features`
+
+- Runs once per wave. The first run proposes the whole shape; later runs refine the next
+  wave.
+- Every feature is a vertical slice that can be observed working on its own, or an enabler
+  that a later slice depends on. Every slice serves an outcome; every outcome has features
+  or a *not yet specified* entry. A feature's id is the id of its future OpenSpec change.
+- Writes the feature map (Mermaid diagram of waves and dependencies, outcome coverage) and
+  one feature per planned feature. The wave being refined gets full features with GIVEN/WHEN/THEN
+  acceptance criteria; features that can already be named get stubs; work that cannot be
+  named yet stays as *not yet specified* under its outcome.
+- Goldfish reviewers check slicing, dependencies and order, and outcome coverage and
+  testability; the security lens is offered when the wave handles sensitive data.
+- Features become `ready` only at the user's acceptance gate. The handoff lists the
+  frontier: ready features whose dependencies are done.
+- Later runs read the changes of earlier waves (proposals, specs, design decisions) and
+  revise the remaining stubs before refining them.
+
+### Feature lifecycle
+
+```text
+stub ──► ready ──► brainstorming ──► specified ──► done
+  │        │
+  └────────┴──► dropped
+```
+
+| Status | Set by |
+| --- | --- |
+| `stub`, `ready`, `dropped` | `sdd-epic-to-features` |
+| `brainstorming` (change created; feature body frozen) | `sdd-brainstorm` |
+| `specified` (tasks approved) | `sdd-spec-to-tasks` |
+| `done` (change archived) | `sdd-orchestrate` |
+
+`sdd-brainstorm` refuses a stub and reads a ready feature as approved input;
+`sdd-create-spec` carries its acceptance criteria into the spec scenarios and reports any
+it drops. After that the feature is the seed the change started from, and scope changes go
+into the change. The three status updates go through the backlog file too, so they work
+the same for local files and for Azure DevOps.
+
+### Views
+
+Views are optional and belong to a backlog file, not to the skills. The local preset
+offers one: with `Views: obsidian`, the repository opens as an Obsidian vault — the graph
+shows epic → features → proposal → tasks — and a `features.base` file (Obsidian Bases)
+lists the features by wave and status. In Azure DevOps, the boards, queries and Delivery
+Plans are the views.
+
 ## Small task and bug flow
 
 `sdd-quick` runs one small task or bug fix through the same cycle without an OpenSpec
@@ -283,6 +421,7 @@ still work: `openspec status --change`, `openspec instructions`, `openspec valid
 - Text taken from upstream projects is copied verbatim where possible, with a notice line
   naming the source and the changes, and the upstream licence next to it.
 
+
 ### Verified so far
 
 GitHub Copilot discovers the skills in `.agents/skills/` and starts `sdd-brainstorm`'s
@@ -290,16 +429,25 @@ reviewer subagents. OpenSpec 1.17 accepts the extra files and sections these ski
 (`brainstorm.md`, `review/`, `task-details/`, `progress.md` and checkpoint lines). The other
 flows have not yet been run end to end. OpenSpec 2.0 with the workflow settings above
 installs exactly the six `openspec-*` skills the `sdd-` skills use, and still has the CLI
-commands they call.
+commands they call. `sdd-epic` has been run once in a simulation (agents
+playing a non-technical product owner, an architect and a designer), with the local
+backlog. `sdd-epic-to-features` and `sdd-setup` have not been run yet, the `features.base`
+view has not been opened in Obsidian, and the Azure DevOps preset's commands have not been
+run against a real organisation (details marked *verify* in the preset).
 
 ## Credits
 
 - [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache-2.0)
   — the brainstorm, drafting and review workflows, reviewer personas, document standards
-  and drift report. Licence copies are in `sdd-brainstorm/lenses/`, `sdd-review/` and
-  `sdd-drift-report/`.
+  and drift report, and the Goldfish core mandates in the epic-layer lenses. Licence copies
+  are in `sdd-brainstorm/lenses/`, `sdd-review/`, `sdd-drift-report/`, `sdd-epic/lenses/`
+  and `sdd-epic-to-features/lenses/`.
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT) — the `tdd` skill and
-  its test and mocking guides. Licence copy in `tdd/`.
+  its test and mocking guides. Licence copy in `tdd/`. Ideas adapted, not copied, for the
+  epic layer: vertical slices, enablers and expand–contract (`to-tickets`); work that
+  cannot be named yet kept apart from planned features, and the index-not-store rule
+  (`wayfinder`); facts looked up by the agent while decisions stay with the user
+  (`grilling`).
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) — the change workflow and CLI the
   skills build on. Its `openspec-*` skills are installed by `openspec init` and are not
   part of this repository.

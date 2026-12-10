@@ -95,6 +95,13 @@ from them for confirmation, and ask only the gaps that remain. Never re-ask a se
 question. A change handed over by `sdd-brainstorm` already has `proposal.md` and
 `brainstorm.md`: read both from disk; open objections in `brainstorm.md` are the gaps.
 
+**Started from a feature.** When `brainstorm.md` names a feature (its `**Feature:**`
+line), read the feature and its epic brief too, through the project's backlog file (see
+[`format.md`](../sdd-epic/format.md#where-things-are-stored)). The feature's acceptance
+criteria are approved GIVEN/WHEN/THEN input: carry each into a spec scenario, refining
+it with what research finds. The epic's constraints and non-goals bind the change. Never
+change the feature; see [`format.md`](../sdd-epic/format.md#who-edits-a-feature).
+
 Otherwise:
 
 - Understand the why: what problem the change solves and who it is for.
@@ -213,6 +220,7 @@ proposal as handed over, and compare them with the spec deltas and `design.md`:
 
 - **Contradiction**: the brainstorm decided a question and the spec decides it differently. Report every one.
 - **Addition**: the spec decides a question the brainstorm did not raise. Report it only if it changes the architecture, an external interface, or a dependency.
+- **Dropped criterion** (started from a feature only): an acceptance criterion in the feature that no spec scenario covers, or that a scenario contradicts. Report every one; the user decides whether the spec or the seed was wrong.
 
 List contradictions first, one line each, quoting the brainstorm and the spec. Ask the
 user to decide each one. Do not change the spec to match the brainstorm on your own: the

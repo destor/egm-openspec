@@ -190,6 +190,12 @@ Fix structural issues before handoff. `openspec validate` does not check the tas
 confirm that every `details` link in `tasks.md` resolves to a file in `task-details/`, and
 that every file in `task-details/` is linked from exactly one checkbox.
 
+### 5. Feature status
+
+If a feature belongs to this change (**Find feature by change** in the project's backlog
+file; see [`format.md`](../sdd-epic/format.md#finding-the-feature-for-a-change)), **Set
+feature status** `specified`. Change nothing else on the feature.
+
 ## Handoff
 
 - Do not hand off automatically. Wait for user confirmation, then present one single-select gate. The tasks review is the default next step:

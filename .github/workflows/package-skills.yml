@@ -1,0 +1,60 @@
+name: Package skills
+
+# Packs the skills into one zip whose root is .agents/skills/, so unzipping it in a
+# project's root puts every sdd- skill (and the internal tdd and roles skills) next to
+# the openspec-* skills that `openspec init` installs. LICENSE is included.
+#
+# - Every push to main, every pull request and every manual run: the zip is available as
+#   a workflow artifact on the run page.
+# - Pushing a tag such as v1.0.0: the zip is also attached to a GitHub release. An
+#   annotated tag's message becomes the release notes.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Zip the skills
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          name="egm-openspec-skills-${GITHUB_REF_NAME//\//-}"
+          zip -q -r -X "dist/$name.zip" .agents/skills LICENSE -x '*.DS_Store'
+          ls -l dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: skills
+          path: dist
+          if-no-files-found: error
+
+      - name: Create release or update the existing one
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # checkout can leave the tag without its annotation; fetch it as it is.
+          git fetch --force --quiet origin "refs/tags/$TAG:refs/tags/$TAG"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          elif [ "$(git cat-file -t "refs/tags/$TAG" 2>/dev/null)" = tag ]; then
+            git tag -l --format='%(contents)' "$TAG" | sed '/^-----BEGIN /,$d' > notes.md
+            gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file notes.md --verify-tag
+          else
+            gh release create "$TAG" dist/*.zip --title "$TAG" --generate-notes --verify-tag
+          fi

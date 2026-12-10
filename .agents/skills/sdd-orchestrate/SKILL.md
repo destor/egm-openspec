@@ -40,7 +40,7 @@ user: this skill delegates all implementation and review.
 
 - `tasks.md` = **only task state**. Done = `- [x]`.
 - Resume from `tasks.md` + `openspec status --change <id>`, never conversation memory alone.
-- You edit `tasks.md` box-checks only. Never `proposal.md`, spec deltas, `design.md`, or `task-details/` files.
+- You edit `tasks.md` box-checks only. Never `proposal.md`, spec deltas, `design.md`, or `task-details/` files. The one exception outside the change: the feature's status and change link at archive (Finalise step 8).
 
 ### Box-checking write discipline
 
@@ -149,8 +149,9 @@ repository's trailer rules. Journal `committed <sha>: <subject>`.
 4.  **Verify**: run [`openspec-verify-change`](../openspec-verify-change/SKILL.md). **CRITICAL** → stop and ask the user per issue: fix (back to the owning task as a new review round), accept (reason journaled), or false positive (journaled). WARNING / SUGGESTION → journal and final report.
 5.  **Seam registry**: if the change added or changed a seam, propose the update to the project's seam registry entry and apply it on the user's approval.
 6.  **Manual checks gate**: list the Verification Plan's **Manual checks** and ask the user to run them. One question: `Manual checks passed — archive the change` / `A check failed (describe it)` / `Pause`. A failed check → back to the owning task as a fix round, or a new task if no task owns it (ask the user).
-7.  **Archive**: run [`openspec-archive-change`](../openspec-archive-change/SKILL.md). Commit the remaining run-owned work and the archive move; preserve unrelated edits.
-8.  **Report**: completed and blocked tasks, unresolved finding IDs, plan deviations, commits, follow-up findings, style advisories, verify warnings and suggestions. Then offer any follow-up steps the project's agent instructions define for this stage.
+7.  **Archive**: run [`openspec-archive-change`](../openspec-archive-change/SKILL.md).
+8.  **Feature**: if a feature belongs to this change (**Find feature by change** in the project's backlog file; see [`format.md`](../sdd-epic/format.md#finding-the-feature-for-a-change)), **Set feature status** `done` and **Link feature to change** again with the archived `proposal.md`. Change nothing else on the feature. Commit the remaining run-owned work, the archive move and any repository-side backlog files together; preserve unrelated edits.
+9.  **Report**: completed and blocked tasks, unresolved finding IDs, plan deviations, commits, follow-up findings, style advisories, verify warnings and suggestions. If the change had a feature and every feature of its wave is now `done`, say so and name `sdd-epic-to-features <epic-id>` for the next wave. Then offer any follow-up steps the project's agent instructions define for this stage.
 
 ## Rules
 
