@@ -79,7 +79,8 @@ def scan(line):
         if any(s <= a < e for s, e, *_ in items):
             continue
         inner = line[a:b].strip('`')
-        if inner.startswith('../') and ' ' not in inner:
+        # A path with a placeholder (<name>, {{name}}) is an example, not a reference.
+        if inner.startswith('../') and not any(c in inner for c in ' <>{}'):
             items.append((a, b, 'path', line[a:b], inner))
     return sorted(items)
 

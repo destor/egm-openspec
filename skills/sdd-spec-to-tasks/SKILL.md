@@ -41,6 +41,11 @@ choices.
     yourself.
 5.  **No Code**: Do not generate actual implementation code in the plan.
     Pseudocode, APIs, or schemas are allowed.
+6.  **Effort, Not Schedules**: Estimate work in effort and complexity — sizes, phases,
+    the number and difficulty of the pieces — never in hours, days, weeks or calendar
+    dates, unless the user explicitly asks for a time estimate. Do not invent schedules or
+    check in hours whether the work fits a deadline; record deadlines and budgets as the
+    user states them.
 
 ## Rules
 

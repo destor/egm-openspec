@@ -37,6 +37,7 @@ Evaluate the epic brief, the feature map and the features:
 3. **Testable criteria**: For the wave under review, check each GIVEN/WHEN/THEN criterion names a concrete starting state, a single trigger and an observable result. Flag vague results ("works correctly", "is fast"), criteria a tester could not decide, and outcomes whose contribution no criterion would show.
 4. **Constraints**: Check that features handling the data or permissions named in *Constraints* reflect them in their criteria or open questions.
 5. **Open questions**: Flag open questions with no `needs:` and questions that block the wave under review but are not marked as blocking.
+6. **Drafts**, where a feature has them: every acceptance criterion with a user interface should appear in a draft (its numbered marker), and no draft should show behaviour the criteria do not describe unless it is listed as a question. Flag both.
 
 # Output Format
 

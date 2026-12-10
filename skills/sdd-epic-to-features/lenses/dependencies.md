@@ -23,7 +23,7 @@ You look for the dependency that nobody wrote down, the one that turns two "para
 * Does each `depends_on` edge reflect something the later feature truly needs, or just a preferred order?
 * Which dependencies are missing: shared data, shared files, shared migrations, the same screen?
 * Does a feature in a wave depend on another feature in the same wave or a later one?
-* Which chain of dependencies decides how long the epic takes, and can it be shortened?
+* Which chain of dependencies is the longest — the most features that must follow one another — and can it be shortened?
 * Does the order put the riskiest unknowns early, while they are cheap to learn from?
 
 ---

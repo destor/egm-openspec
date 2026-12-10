@@ -93,6 +93,11 @@ stop and tell the user: a review in the same context is not a Goldfish review.
 16. **Preserve Unauthored Lines**: When revising `proposal.md`, keep lines and
     sections you did not write (for example tracking sections added by other
     tools).
+17. **Effort, Not Schedules**: Estimate work in effort and complexity — sizes, phases,
+    the number and difficulty of the pieces — never in hours, days, weeks or calendar
+    dates, unless the user explicitly asks for a time estimate. Do not invent schedules or
+    check in hours whether the work fits a deadline; record deadlines and budgets as the
+    user states them.
 
 ## The Stance
 
@@ -308,6 +313,10 @@ The `brainstorm.md` artifact follows this structure:
     [`openspec-update-change`](../openspec-update-change/SKILL.md).
 3.  **Loop Back**: Repeat Steps 1 and 3 to re-run or update the Goldfish
     analysis until the concept has survived scrutiny and the user is satisfied.
+4.  **Drafts**: when the change has a user interface and neither it nor its
+    feature has drafts, offer once to draft the screens with
+    [`sdd-draft`](../sdd-draft/SKILL.md); the drafts go to the change's
+    `drafts/` folder. Seeing the screens often exposes a missing edge case.
 
 ### Step 5: Finalize & Handoff
 

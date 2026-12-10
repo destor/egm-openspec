@@ -87,6 +87,12 @@ question and where to look; it returns the answer with its sources.
     even text you wrote yourself in an earlier session.
 10. **Preserve Unauthored Lines**: When revising an artifact, keep lines and sections you
     did not write.
+11. **Effort, Not Schedules**: Estimate work in effort and complexity (the sizes in
+    [`format.md`](format.md#estimates)), never in hours, days, weeks or calendar dates —
+    unless the user explicitly asks for a time estimate. Do not invent schedules, count
+    the weeks to a deadline, or check in hours whether the work "fits". Record deadlines
+    and budgets as the user states them. If someone else gives a time estimate, record it
+    as theirs and build nothing on it.
 
 ## Goldfish lenses
 
@@ -128,9 +134,17 @@ Cover:
   it is measured, today's value, and the target. Push back on outcomes that are activities
   ("build a checkout") rather than changes ("fewer abandoned checkouts").
 - **Constraints**: platforms, deadlines, budgets, regulation, data handling. Ask about
-  security and privacy explicitly; "none" is an answer only with a reason.
+  security and privacy explicitly; "none" is an answer only with a reason. Record a
+  deadline or budget as the user states it; do not estimate the work against it in time
+  (constraint 11).
 - **Non-goals**: what someone could reasonably expect this epic to include that it will
   not.
+- **Look and feel**, when the epic has a user interface: a reference whose style drafts
+  should follow (usually the company's own pages, or an existing app; "none" is an
+  answer), how much freedom drafts have (follow the reference closely, use it as a
+  starting point, or free choice — ask especially in a greenfield project), and which
+  devices come first. Record the answers under **Constraints**; `sdd-draft` takes the
+  style from there.
 
 Look things up instead of asking (constraint 5). Record every question you cannot settle
 as an open question with what it needs.

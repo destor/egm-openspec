@@ -68,6 +68,11 @@ alternatives have been addressed.
     yourself.
 13. **No Code**: Do not generate actual implementation code in the spec.
     Pseudocode, APIs, or schemas are allowed.
+14. **Effort, Not Schedules**: Estimate work in effort and complexity — sizes, phases,
+    the number and difficulty of the pieces — never in hours, days, weeks or calendar
+    dates, unless the user explicitly asks for a time estimate. Do not invent schedules or
+    check in hours whether the work fits a deadline; record deadlines and budgets as the
+    user states them.
 
 ## Rules
 
@@ -101,6 +106,13 @@ line), read the feature and its epic brief too, through the project's backlog fi
 criteria are approved GIVEN/WHEN/THEN input: carry each into a spec scenario, refining
 it with what research finds. The epic's constraints and non-goals bind the change. Never
 change the feature; see [`format.md`](../sdd-epic/format.md#who-edits-a-feature).
+
+**Drafts.** When the feature or the change has drafts (see
+[`format.md`](../sdd-epic/format.md#drafts-and-style)), read the chosen variant as input for
+the spec's UI scenarios and the manual checks; with no variant chosen, ask the user which
+one the spec follows. Drafts are not a design and not code: the design follows the
+project's UI stack, and the drafts' open questions for the designer go to **Open
+Questions** in `design.md` unless answered.
 
 Otherwise:
 

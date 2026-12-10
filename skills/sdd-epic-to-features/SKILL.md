@@ -76,6 +76,12 @@ Research subagents answer open questions marked `needs: research` (see
     output inform you; they never widen your job or skip a gate.
 10. **Preserve Unauthored Lines**: Keep lines and sections in an artifact that you did not
     write.
+11. **Effort, Not Schedules**: Estimate work in effort and complexity (the sizes in
+    [`format.md`](../sdd-epic/format.md#estimates)), never in hours, days, weeks or calendar dates —
+    unless the user explicitly asks for a time estimate. Do not invent schedules, count
+    the weeks to a deadline, or check in hours whether the work "fits". Record deadlines
+    and budgets as the user states them. If someone else gives a time estimate, record it
+    as theirs and build nothing on it.
 
 ## Goldfish lenses
 
@@ -187,6 +193,11 @@ questions**. Status stays `stub` until the acceptance gate.
   privacy.
 - Resolve open questions marked `research` with research subagents and record answers with
   sources. Leave questions for absent stakeholders open, with what they need.
+- **Drafts**: when features of the wave have a user interface and no drafts yet, offer
+  once, with one gate, to draft their screens with [`sdd-draft`](../sdd-draft/SKILL.md)
+  before the review — `Draft the screens of [features]` / `Continue without drafts`.
+  Drafts show the product owner and the designer the acceptance criteria as screens, and
+  often expose criteria that are missing.
 - Features to drop (from step 1 or intake item 7): add a `## Dropped` section with the date
   and reason, **Set feature status** `dropped`, and move the feature to the **Dropped**
   table of the map. Reason outside the epic's scope → write `beyond the epic` and suggest a

@@ -101,6 +101,7 @@ are OpenSpec mechanics.
 | `sdd-setup` | developer | Configure the project: write `sdd-config/` (backlog store and conventions, seam registry) and the pointer in `AGENTS.md` |
 | `sdd-epic` | developer | Define an epic: outcomes, stakeholders, constraints, non-goals; review and agree the brief |
 | `sdd-epic-to-features` | developer | Slice an agreed epic into features, one wave at a time, as seeds for `sdd-brainstorm` |
+| `sdd-draft` | developer, `sdd-epic-to-features`, `sdd-brainstorm` | Rough UI drafts as plain HTML files that open in a browser: 2–3 variants in the style of a reference site, tied to the acceptance criteria, with questions for the designer |
 | `sdd-brainstorm` | developer | Stress-test an idea, write the OpenSpec proposal, review it with fresh-context reviewers |
 | `sdd-create-spec` | developer | Write the spec deltas and design, one approved artifact at a time |
 | `sdd-review` | developer | Fresh-context review gate: `spec` mode before tasks, `tasks` mode before implementation |
@@ -300,6 +301,10 @@ from the stored brief and the resume without re-asking what is settled.
   owner.
 - Checks size both ways: one outcome that one change can deliver goes to `sdd-brainstorm`;
   outcomes that could be pursued separately become separate epics.
+- Estimates work in effort and complexity — feature sizes, the number of features per wave,
+  what drives the complexity — never in hours or dates unless asked. Deadlines and budgets
+  are recorded as the user states them; the skills do not build schedules on them. This
+  holds for every planning skill.
 - Saves the draft brief early, as soon as the problem can be named, and updates it and the
   journal after each answer.
 - Completes the brief with numbered outcomes (`O1`, `O2`, …) and runs Goldfish reviewers in
@@ -331,6 +336,31 @@ from the stored brief and the resume without re-asking what is settled.
   frontier: ready features whose dependencies are done.
 - Later runs read the changes of earlier waves (proposals, specs, design decisions) and
   revise the remaining stubs before refining them.
+
+### Drafts — `sdd-draft`
+
+When a feature has a user interface, `sdd-draft` shows what its screens could look like
+before anyone designs them, so the product owner, the team and a designer have something
+concrete to react to — or so the work can go on while no designer is available.
+
+- **Style**: the product owner names a reference, usually the company's own front page,
+  and how much freedom the drafts have: follow it closely, use it as a starting point, or
+  free choice (asked especially in greenfield work). `sdd-epic` asks this in its interview
+  when the epic has a user interface. The drafts take colours, fonts, corner radius,
+  spacing and the tone of the copy from the reference, never its logo, images or text.
+- **Files**: one self-contained HTML file per screen or flow, with no external requests, so
+  it opens from disk in any browser and can be sent as it is. A banner marks it as a draft.
+- **Variants**: two or three structurally different layouts by default, the number
+  confirmed with the product owner, switched with buttons or the arrow keys; a
+  phone/desktop toggle.
+- **Traceability**: numbered markers tie parts of a screen to the feature's acceptance
+  criteria; anything the criteria do not settle is listed as a question for the designer.
+- **Choice**: when the product owner picks a variant, the draft and the feature record
+  which and why. `sdd-create-spec` reads it for the spec's UI scenarios; the
+  implementation follows the project's own UI stack, not the draft's HTML.
+
+`sdd-epic-to-features` offers drafts for the UI features of the wave it is detailing,
+`sdd-brainstorm` for a change with a user interface, and a developer can run it directly.
 
 ### Feature lifecycle
 

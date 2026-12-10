@@ -59,6 +59,8 @@ epic skills stop and point to `sdd-setup`.
 | **Feature map** | [Waves, dependencies, outcome coverage](#feature-map) | `sdd-epic-to-features`; `sdd-epic` creates it empty |
 | **Features review** | Goldfish findings on each wave's slicing | `sdd-epic-to-features` |
 | **Feature** (one per feature) | [Feature](#features) properties and body | see [Who edits a feature](#who-edits-a-feature) |
+| **Drafts** (per feature, optional) | Plain HTML drafts of the feature's screens ([Drafts and style](#drafts-and-style)) | `sdd-draft`, while the feature is `stub` or `ready` |
+| **Style record** (per epic, optional) | The look and feel the drafts follow | `sdd-draft` |
 | **Views** (optional) | Read-only views over the features, such as an Obsidian Bases file | written once where the backlog file configures one |
 
 A backlog file may say an artifact is not kept, when its store shows the same thing
@@ -80,6 +82,8 @@ natively (for example a tracker's own dependency view instead of a feature map).
 | **Write feature map** | Replace the feature map. |
 | **Write epic review** / **Write features review** | Add a new dated review section above the earlier ones. |
 | **Read progress** / **Append journal** / **Rewrite resume** | See [Progress](#progress). |
+| **Write draft** / **Read drafts** | Store or replace one draft file of a feature; list and read a feature's drafts. |
+| **Write style record** / **Read style record** | Store or read the epic's style record. |
 | **List open tickets** | Open tickets in the project's tracker, read-only, for overlap checks. |
 | **Reference** | How one artifact refers to another (a relative link, a work item link). |
 | **Reviewer access** | What a fresh-context reviewer is given to read each artifact, and which read-only commands it may run. |
@@ -128,6 +132,10 @@ In chat, refer to features and outcomes by title with the id in brackets
 <Hard limits: platforms, regulation, data handling, deadlines, budgets. Security and
 privacy constraints are listed explicitly, or the section says "Security and privacy: none
 identified" with the reason.>
+
+<When the epic has a user interface: **Look and feel** — reference (a URL, usually the
+company's own pages, or none), freedom (follow the reference closely | use it as a
+starting point | free choice) and devices (phone first | desktop first | both).>
 
 ## Non-goals
 
@@ -201,6 +209,11 @@ Every open question, in the brief or a feature, says what it needs:
 
 - <item> — <why, or which feature covers it>
 
+## Drafts
+
+<Optional, written by sdd-draft: references to the draft files, the chosen variant and
+why ("no variant chosen yet" until then), and how many questions wait for the designer.>
+
 ## Open questions
 
 - [ ] <question> — needs: <user | person or role | research>
@@ -249,8 +262,10 @@ stub ──► ready ──► brainstorming ──► specified ──► done
 
 ### Who edits a feature
 
-- **`stub` and `ready`**: `sdd-epic-to-features` owns the whole feature.
-- **From `brainstorming` on**, the body is frozen: it is the seed the change started from.
+- **`stub` and `ready`**: `sdd-epic-to-features` owns the whole feature, except its
+  **Drafts** section and draft files, which `sdd-draft` writes.
+- **From `brainstorming` on**, the body and its drafts are frozen: they are the seed the
+  change started from; new drafts for it go into the change.
   Only two operations touch it, and only in the skills named above: **Set feature status**
   and **Link feature to change**. `sdd-brainstorm` links the change when it creates it;
   `sdd-orchestrate` links it again when it archives the change, because `openspec archive`
@@ -276,6 +291,47 @@ update silently. More than one match → stop and tell the user; do not guess.
 - The **frontier** is the set of `ready` features whose `depends_on` features are all
   `done`: the features `sdd-brainstorm` can start now. A feature in `brainstorming` or
   later is taken; its status is the claim.
+
+### Estimates
+
+Work is estimated in **effort and complexity**, never in hours, days, weeks or calendar
+dates, unless the user explicitly asks for a time estimate. Hours guessed before the work
+is understood are rarely right, and a schedule built on them reads as a commitment.
+
+- **A feature**: its size, S, M or L, as above.
+- **An epic**: the number of features and their sizes per wave, the stubs and the work not
+  yet specified, and what drives the complexity — open unknowns, new integrations, data or
+  compliance work, and dependencies on people outside the session.
+- **Deadlines and budgets** the user states are constraints, recorded as given. The skills
+  do not turn them into a schedule, count the weeks left, or check in hours whether the
+  work fits. When the planned work looks too large for a stated deadline or budget, say so
+  in effort terms ("wave 1 holds three M features and two open questions that block it")
+  and let the user decide what to cut, move or accept.
+- **A time estimate someone gives** (an architect, a vendor) is recorded as theirs, with
+  who gave it. Nothing is derived from it.
+
+Outcome measures are different: an outcome may well be measured in time (time staff spend
+on a task, days until a reply). That measures a change in the world, not the work.
+
+## Drafts and style
+
+A **draft** is a plain, self-contained HTML file that shows what a feature's screens could
+look like, written by [`sdd-draft`](../sdd-draft/SKILL.md) from its template. It opens in
+any browser from `file://`, offline, and is marked as a draft. It holds two or three
+structurally different variants (the number confirmed with the product owner), markers
+tying parts of the screens to the feature's acceptance criteria, and the questions still
+open for a designer. It is not a design and not code to keep: the implementation follows
+the project's own UI stack.
+
+- A draft shows only what the acceptance criteria describe; anything beyond them is a
+  question, not a decision.
+- When a variant is chosen, the draft's banner and the feature's **Drafts** section say
+  which and why. `sdd-create-spec` reads the chosen variant as input for the spec's UI
+  scenarios.
+- The **style record** holds the look and feel for the epic: the reference, the freedom,
+  the devices, the default number of variants, and the tokens taken from the reference
+  (colours, fonts, corner radius, spacing, tone of copy). Drafts take their tokens from it
+  and never copy the reference's logo, images or text.
 
 ## Feature map
 

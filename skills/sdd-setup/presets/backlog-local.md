@@ -20,6 +20,8 @@ files. Edit it to match the project's conventions; the skills follow what it say
   feature-map.md        Feature map
   features-review.md    Features review
   features/<feature-id>.md   one Feature each
+  drafts/style.md       Style record
+  drafts/<feature-id>/<name>.html   Drafts of a feature
   features.base         Views: obsidian only
 ```
 
@@ -94,6 +96,9 @@ on GitHub, in editors and in Obsidian alike.
 - **Write epic review / Write features review:** add the new dated section at the top of
   `epic-review.md` / `features-review.md` (create the file on first use).
 - **Read progress / Append journal / Rewrite resume:** read or edit `progress.md`.
+- **Write draft / Read drafts:** write or read `drafts/<feature-id>/<name>.html`; a
+  feature's **Drafts** section links them relatively (`../drafts/<feature-id>/<name>.html`).
+- **Write style record / Read style record:** write or read `drafts/style.md`.
 - **List open tickets:** as the Open tickets setting says; none → skip.
 
 ## Reviewer access

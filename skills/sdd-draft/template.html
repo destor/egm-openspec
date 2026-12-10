@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  sdd-draft template. One self-contained file: no external requests, opens from file://.
+  Replace every {{…}}; keep the draft chrome (banner, toolbar, side panel) as it is.
+  Style tokens go in :root. Each variant is one <section class="variant">; each screen in a
+  variant is one <div class="screen">. Mark the parts that show an acceptance criterion with
+  <span class="ac" data-ac="N">N</span>, N being the criterion's number in the side panel.
+-->
+<html lang="{{language, e.g. en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAFT · {{feature title}} · {{screen or flow name}}</title>
+<style>
+  /* Style tokens: from the style record ({{source URL or "free choice"}}, {{date}}). */
+  :root {
+    --color-primary: {{#1f6f5c}};
+    --color-accent: {{#f2a541}};
+    --color-bg: {{#ffffff}};
+    --color-surface: {{#f5f5f2}};
+    --color-text: {{#1d1d1b}};
+    --color-muted: {{#5c5c58}};
+    --font-body: {{system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}};
+    --font-heading: {{var(--font-body)}};
+    --radius: {{8px}};
+    --space: {{16px}};
+  }
+
+  /* Draft chrome: deliberately not part of the design. */
+  .draft-chrome { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  .draft-banner {
+    position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px 16px;
+    align-items: center; padding: 8px 12px; background: #fff3b0; color: #3a3000;
+    border-bottom: 2px dashed #b59a00;
+  }
+  .draft-banner strong { letter-spacing: .04em; }
+  .draft-toolbar { display: flex; gap: 6px; margin-left: auto; }
+  .draft-toolbar button {
+    font: inherit; padding: 4px 10px; border: 1px solid #3a3000; border-radius: 999px;
+    background: #fff; color: #3a3000; cursor: pointer;
+  }
+  .draft-toolbar button[aria-pressed="true"] { background: #3a3000; color: #fff3b0; }
+  .draft-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; }
+  @media (max-width: 900px) { .draft-layout { grid-template-columns: 1fr; } }
+  .draft-panel { background: #f7f7f7; border-left: 1px solid #ddd; padding: 12px 14px; }
+  .draft-panel h2 { font-size: 13px; margin: 14px 0 6px; text-transform: uppercase; }
+  .draft-panel ol, .draft-panel ul { margin: 0; padding-left: 20px; }
+  .draft-panel li { margin-bottom: 6px; }
+  .draft-stage { padding: 24px 12px; background: repeating-linear-gradient(45deg, #eee 0 10px, #e8e8e8 10px 20px); }
+  .frame { margin: 0 auto; max-width: 1200px; background: var(--color-bg); box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  body.phone .frame { max-width: 390px; }
+  .ac {
+    display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 4px;
+    border-radius: 50%; background: #c2185b; color: #fff; font: 700 11px/1 ui-monospace, monospace;
+    vertical-align: middle;
+  }
+  .placeholder {
+    display: grid; place-items: center; min-height: 80px; border: 2px dashed var(--color-muted);
+    color: var(--color-muted); font: 12px ui-monospace, monospace; text-align: center;
+  }
+  .variant { display: none; }
+  .variant.active { display: block; }
+  .screen + .screen { border-top: 6px solid #ddd; }
+  .screen-label { font: 12px ui-monospace, monospace; background: #333; color: #fff; padding: 4px 10px; }
+
+  /* The design being drafted: use the tokens above. */
+  body { margin: 0; color: var(--color-text); font-family: var(--font-body); }
+  .screen-body { padding: var(--space); }
+  h1, h2, h3 { font-family: var(--font-heading); }
+  .btn {
+    display: inline-block; padding: 10px 16px; border: 0; border-radius: var(--radius);
+    background: var(--color-primary); color: #fff; font: inherit; cursor: pointer;
+  }
+  .btn:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  /* {{further styles for the drafted screens}} */
+</style>
+</head>
+<body>
+<header class="draft-banner draft-chrome" role="banner">
+  <strong>DRAFT — for discussion, not a design</strong>
+  <span>{{epic-id}} / {{feature-id}} · {{screen or flow name}}</span>
+  <span>Style: {{follow the reference closely | reference as a starting point | free choice}}</span>
+  <span>{{YYYY-MM-DD}}</span>
+  <span id="chosen">{{"Not chosen yet" | "Chosen: B — reason"}}</span>
+  <nav class="draft-toolbar" aria-label="Draft controls">
+    <button type="button" id="prev" aria-label="Previous variant">←</button>
+    <button type="button" id="variant-label" disabled>A</button>
+    <button type="button" id="next" aria-label="Next variant">→</button>
+    <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+  </nav>
+</header>
+
+<div class="draft-layout">
+  <main class="draft-stage">
+    <div class="frame">
+
+      <section class="variant" data-variant="A" data-name="{{short name, e.g. List first}}">
+        <div class="screen">
+          <div class="screen-label draft-chrome">A · 1 · {{screen name}}</div>
+          <div class="screen-body">
+            <!-- {{the drafted screen; realistic sample data; .placeholder boxes for logo and images}} -->
+          </div>
+        </div>
+      </section>
+
+      <section class="variant" data-variant="B" data-name="{{short name}}">
+        <div class="screen">
+          <div class="screen-label draft-chrome">B · 1 · {{screen name}}</div>
+          <div class="screen-body">
+            <!-- {{a structurally different layout of the same screen}} -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <aside class="draft-panel draft-chrome" aria-label="Draft notes">
+    <h2>What this draft is for</h2>
+    <p>{{one or two sentences: the feature, who uses these screens, what the draft should settle}}</p>
+    <h2>Variants</h2>
+    <ul>
+      <li><b>A</b> — {{what is different about A}}</li>
+      <li><b>B</b> — {{what is different about B}}</li>
+    </ul>
+    <h2>Acceptance criteria shown</h2>
+    <ol>
+      <li>{{Scenario name}}</li>
+    </ol>
+    <h2>Questions for the designer</h2>
+    <ul>
+      <li>{{question}}</li>
+    </ul>
+    <h2>Placeholders</h2>
+    <p>{{what the dashed boxes stand for: logo, photos, icons}}</p>
+  </aside>
+</div>
+
+<script>
+  // Variant switcher: buttons, ← and → keys, and the URL hash (#v=B) so a link opens a variant.
+  (function () {
+    var variants = Array.prototype.slice.call(document.querySelectorAll('.variant'));
+    var label = document.getElementById('variant-label');
+    function show(i) {
+      i = (i + variants.length) % variants.length;
+      variants.forEach(function (v, j) { v.classList.toggle('active', j === i); });
+      var v = variants[i];
+      label.textContent = v.dataset.variant + (v.dataset.name ? ' · ' + v.dataset.name : '');
+      history.replaceState(null, '', '#v=' + v.dataset.variant);
+      current = i;
+    }
+    var current = 0;
+    var fromHash = (location.hash.match(/v=([A-Z])/) || [])[1];
+    variants.forEach(function (v, j) { if (v.dataset.variant === fromHash) current = j; });
+    document.getElementById('prev').onclick = function () { show(current - 1); };
+    document.getElementById('next').onclick = function () { show(current + 1); };
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    // Width toggle.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-width]'), function (b) {
+      b.onclick = function () {
+        document.body.classList.toggle('phone', b.dataset.width === 'phone');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-width]'), function (o) {
+          o.setAttribute('aria-pressed', String(o === b));
+        });
+      };
+    });
+    show(current);
+  })();
+</script>
+</body>
+</html>

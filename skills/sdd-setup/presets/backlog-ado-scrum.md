@@ -50,6 +50,8 @@ Edit this section to match the organisation. The defaults are the plain Scrum pr
 | Features review | repo: `<repo folder>/<epic-id>/features-review.md` | wiki page `/Epics/<epic-id>/Features review` |
 | Progress | repo: `<repo folder>/<epic-id>/progress.md` | wiki page `/Epics/<epic-id>/Progress` |
 | Feature map | repo: `<repo folder>/<epic-id>/feature-map.md` | wiki page `/Epics/<epic-id>/Feature map` (Mermaid renders in the ADO wiki) |
+| Style record | repo: `<repo folder>/<epic-id>/drafts/style.md` | wiki page `/Epics/<epic-id>/Style` |
+| Drafts | repo: `<repo folder>/<epic-id>/drafts/<feature-id>/<name>.html`, linked from the Feature | attachments on the Feature work item |
 | Views | not kept: Azure Boards backlogs, queries and Delivery Plans show features by state and dependency | same |
 
 The default keeps the agent's working files in the repo, where fresh-context reviewers and
@@ -142,6 +144,15 @@ Always read the current tags, change the ones needed, and write the full list ba
   --include-content`, edit the content, and write it back with `az devops wiki page update
   --wiki <wiki> --path "<path>" --file-path <temp file> --version <ETag from show>`
   (`az devops wiki page create` the first time).
+- **Write draft / Read drafts:** default — write the file in the repo and add a
+  Hyperlink relation from the Feature to it in the repository web URL (once per file).
+  All-in-ADO variant — upload the file as a work item attachment and link it to the
+  Feature (*verify*: `az devops invoke --area wit --resource attachments --http-method POST
+  --in-file <file> --query-parameters fileName=<name>.html`, then `az boards work-item
+  update --id <n>` with an `AttachedFile` relation to the returned URL). The Feature's
+  **Drafts** section lists the links.
+- **Write style record / Read style record:** as **Write feature map**, at the path in the
+  table above.
 - **List open tickets:** open Product Backlog Items and Bugs in the area path:
   `az boards query --wiql "SELECT [System.Id], [System.Title], [System.WorkItemType] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.WorkItemType] IN ('Product Backlog Item', 'Bug') AND [System.State] NOT IN ('Done', 'Removed') AND [System.AreaPath] UNDER '<area>'"`.
 
