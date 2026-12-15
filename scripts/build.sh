@@ -9,7 +9,8 @@
 #                                project's .agents/skills/ (or .claude/skills/)
 #
 # scripts/bundle_skills.py makes each skill self-contained: files it uses from another
-# skill are copied into its references/ folder, and links to other skills name them.
+# skill are copied into its references/ folder, and links to other skills name them. The
+# repository's LICENSE, which includes the third-party notices, is added to every built skill.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -24,6 +25,7 @@ names=()
 for dir in "$out"/*/; do
   name="$(basename "$dir")"
   names+=("$name")
+  cp LICENSE "$out/$name/LICENSE"
   (cd "$out" && zip -q -r -X "$name.zip" "$name")
 done
 (cd "$out" && zip -q -r -X egm-openspec-skills.zip "${names[@]}")

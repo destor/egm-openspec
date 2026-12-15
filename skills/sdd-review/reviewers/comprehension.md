@@ -4,7 +4,7 @@ description: Naive Reader persona auditing documents with zero assumed instituti
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/comprehension.md (Apache-2.0, see LICENSE). Changed: BRAINSTORM-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/comprehension.md (Apache-2.0). Changed: BRAINSTORM-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

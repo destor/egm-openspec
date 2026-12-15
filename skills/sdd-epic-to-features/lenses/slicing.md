@@ -4,7 +4,7 @@ description: Slice Inspector persona checking that each feature is a vertical sl
 license: Apache-2.0
 ---
 
-<!-- Core Mandates copied from github.com/google/elephant-goldfish-model (Apache-2.0, see LICENSE). Role, instructions and output format written for this repository. -->
+<!-- Core Mandates copied from github.com/google/elephant-goldfish-model (Apache-2.0). Role, instructions and output format written for this repository. -->
 <!-- Slicing rules adapted from github.com/mattpocock/skills to-tickets (MIT). -->
 
 # Core Mandates (Universal Goldfish Context)

@@ -11,8 +11,7 @@ example as a zip uploaded to Claude. For every skill <name> this script writes
 
 - the skill's own files are copied as they are;
 - every file of another skill that it refers to, and any file those refer to in turn, is
-  copied to references/<other skill>/<path>, together with a LICENSE file next to it if
-  there is one;
+  copied to references/<other skill>/<path>;
 - links to another skill's SKILL.md, or to an openspec-* skill (installed by
   `openspec init`), name that skill instead: the agent runs it, it does not read it;
 - links and `../`-paths in inline code are rewritten to the new locations.
@@ -143,9 +142,6 @@ class Skill:
             self.files[f] = self.dest(f)
             if f.suffix == '.md':
                 queue.append(f)
-            licence = f.parent / 'LICENSE'
-            if licence.is_file() and licence not in self.files:
-                self.files[licence] = self.dest(licence)
 
     def collect(self):
         queue = []

@@ -4,7 +4,7 @@ description: Pedantic Technical Quality Auditor verifying that documentation acc
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/codebase_details.md (Apache-2.0, see LICENSE). Changed: BRAINSTORM-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/codebase_details.md (Apache-2.0). Changed: BRAINSTORM-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

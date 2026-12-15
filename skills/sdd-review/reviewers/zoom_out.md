@@ -4,7 +4,7 @@ description: Skeptical Architect persona focused on high-altitude simplicity, mi
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/zoom_out.md (Apache-2.0, see LICENSE). Changed: BRAINSTORM-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/zoom_out.md (Apache-2.0). Changed: BRAINSTORM-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

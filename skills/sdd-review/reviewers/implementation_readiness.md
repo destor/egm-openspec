@@ -4,7 +4,7 @@ description: Pragmatic Tech Lead persona verifying that implementation plans con
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/implementation_readiness.md (Apache-2.0, see LICENSE). Changed: BRAINSTORM-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/implementation_readiness.md (Apache-2.0). Changed: BRAINSTORM-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

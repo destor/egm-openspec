@@ -4,7 +4,7 @@ description: Traceability Auditor persona checking that features cover the epic 
 license: Apache-2.0
 ---
 
-<!-- Core Mandates copied from github.com/google/elephant-goldfish-model (Apache-2.0, see LICENSE). Role, instructions and output format written for this repository. -->
+<!-- Core Mandates copied from github.com/google/elephant-goldfish-model (Apache-2.0). Role, instructions and output format written for this repository. -->
 
 # Core Mandates (Universal Goldfish Context)
 

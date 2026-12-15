@@ -8,7 +8,7 @@ description: >-
   detect drift or check whether the specs still match the code.
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model skills/egm-drift-report/SKILL.md (Apache-2.0, see LICENSE). Changed: defaults to OpenSpec main specs; harness notes removed; handoff added. -->
+<!-- Copied from github.com/google/elephant-goldfish-model skills/egm-drift-report/SKILL.md (Apache-2.0). Changed: defaults to OpenSpec main specs; harness notes removed; handoff added. -->
 
 # Detect Drift In Specs and Code
 

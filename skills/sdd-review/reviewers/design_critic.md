@@ -4,7 +4,7 @@ description: Hostile Design Critic persona focused on system architecture, scala
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/design_critic.md (Apache-2.0, see LICENSE). Changed: BRAINSTORM-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/design_critic.md (Apache-2.0). Changed: BRAINSTORM-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

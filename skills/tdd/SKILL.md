@@ -4,7 +4,7 @@ license: MIT
 description: Internal reference for test-driven development at agreed seams, used by the sdd-* skills. The reference for what a good test is, where tests go (seams and the project's seam registry), the anti-patterns (implementation-coupled, tautological, horizontal slicing) and the red → green loop. Use when writing or reviewing tests, when agreeing test seams in sdd-create-spec, when planning tests in sdd-spec-to-tasks, or when implementing an OpenSpec task.
 ---
 
-<!-- Adapted from github.com/mattpocock/skills skills/engineering/tdd/SKILL.md at 3f59913 (MIT, see LICENSE). Changed: references to the codebase-design and code-review skills removed; OpenSpec note and the Seam registry section added. tests.md and mocking.md are unchanged copies. -->
+<!-- Adapted from github.com/mattpocock/skills skills/engineering/tdd/SKILL.md at 3f59913 (MIT; notice in the repository's LICENSE). Changed: references to the codebase-design and code-review skills removed; OpenSpec note and the Seam registry section added. tests.md and mocking.md are unchanged copies. -->
 
 # Test-Driven Development
 

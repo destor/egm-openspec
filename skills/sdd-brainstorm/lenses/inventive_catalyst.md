@@ -4,7 +4,7 @@ description: Inventive problem-solving Goldfish persona applying TRIZ principles
 license: Apache-2.0
 ---
 
-<!-- Copied from github.com/google/elephant-goldfish-model agents/inventive_catalyst.md (Apache-2.0, see LICENSE). Changed: REVIEW-mode sections removed. -->
+<!-- Copied from github.com/google/elephant-goldfish-model agents/inventive_catalyst.md (Apache-2.0). Changed: REVIEW-mode sections removed. -->
 
 # Core Mandates (Universal Goldfish Context)
 

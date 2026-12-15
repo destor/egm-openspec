@@ -1,4 +1,4 @@
-<!-- Copied from github.com/google/elephant-goldfish-model resources/document_standards/zoom-out-standard.md (Apache-2.0, see ../LICENSE). Unchanged. -->
+<!-- Copied from github.com/google/elephant-goldfish-model resources/document_standards/zoom-out-standard.md (Apache-2.0). Unchanged. -->
 
 # Zoom Out Standard
 

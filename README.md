@@ -5,6 +5,9 @@ brainstormed, specified, reviewed by fresh-context reviewers, broken into tasks,
 implemented task by task through a coder → reviewer → gate cycle, with the developer
 approving each step. Small tasks and bug fixes have a shorter flow.
 
+Two further skills, `ctx-process` and `ctx-summarize`, are independent of OpenSpec: they file
+material from an inbox into a git-backed [context library](#context-library).
+
 The skills live in [`skills/`](skills/). They are written for any agent
 harness that loads skills and can start subagents; GitHub Copilot is the primary target.
 
@@ -17,6 +20,7 @@ harness that loads skills and can start subagents; GitHub Copilot is the primary
 - [Small task and bug flow](#small-task-and-bug-flow)
 - [Testing](#testing)
 - [Keeping specs and code in step](#keeping-specs-and-code-in-step)
+- [Context library](#context-library)
 - [Maintaining the skillset](#maintaining-the-skillset)
 - [Credits](#credits)
 - [License](#license)
@@ -109,6 +113,8 @@ are OpenSpec mechanics.
 | `sdd-orchestrate` | developer | Implement the change task by task, verify, run the manual checks gate, archive |
 | `sdd-quick` | developer | Small task or bug fix through the same cycle, without an OpenSpec change |
 | `sdd-drift-report` | developer | Compare `openspec/specs/` (or other docs) with the current code |
+| `ctx-process` | user | Split an inbox file into new documents in a [context library](#context-library), check them with a fresh-context reviewer, stage the result |
+| `ctx-summarize` | user, `ctx-process` | Record in the library's journal what changed and what it supersedes, contradicts or may affect |
 | `tdd` | `sdd-` skills | Test rules: seams, good tests, anti-patterns, red → green |
 | `roles` | `sdd-orchestrate`, `sdd-quick` | Prompts for the coder, reviewer, security auditor and style auditor subagents |
 | `openspec-*` | `sdd-` skills | OpenSpec mechanics: new, continue, update, verify, sync specs, archive. Installed by `openspec init`, not part of this repository |
@@ -442,6 +448,43 @@ The internal `tdd` skill sets the test rules for every flow:
   document folder) with the current code and reports only the differences. The developer
   decides whether the spec or the code is wrong; a spec change goes through a new change.
 
+## Context library
+
+A context library is a git repository of documents, read by people and AI agents, in folders
+whose `README.md` files say what belongs there. The `ctx-` skills fill it from an inbox. They
+need git and a harness with subagents; they do not use OpenSpec, `sdd-config/` or Python.
+
+```text
+ inbox/<file>
+        │
+        ▼
+ ctx-process ──► new documents + processed/<date>/<file>   (Goldfish check, staged)
+        │
+        ▼
+ ctx-summarize ──► journal entry                           (staged)
+        │
+        ▼
+ the user reviews the diff and commits
+```
+
+- **Configuration**: `ctx-config.md` at the library's root names the input, processed and
+  output folders and the journal. `ctx-process` proposes one on the first run.
+- **Documents are read-only.** New information becomes a new document. The journal, which is
+  append-only, records what it supersedes, contradicts or may affect, and what could not be
+  filed.
+- **One inbox file per commit.** The skills stage their own files; they never commit, push or
+  create branches.
+- **Files are read in full or not at all.** A PDF, Word, Excel or image file that the harness
+  cannot read completely stays in the inbox, and the skill says which format would work.
+
+To install only these two, unzip `ctx-process.zip` and `ctx-summarize.zip` into the library's
+`.agents/skills/`. Both are needed. On Windows:
+
+```powershell
+Expand-Archive ctx-process.zip -DestinationPath .agents\skills
+Expand-Archive ctx-summarize.zip -DestinationPath .agents\skills
+```
+
 ## Maintaining the skillset
 
 ### OpenSpec versions
@@ -454,7 +497,8 @@ still work: `openspec status --change`, `openspec instructions`, `openspec valid
 
 ### Conventions
 
-- `sdd-` prefix: skills the developer runs. Internal helpers (`tdd`, `roles`) have no prefix.
+- `sdd-` prefix: skills the developer runs. `ctx-` prefix: context library skills. Internal
+  helpers (`tdd`, `roles`) have no prefix.
 - One folder per skill in `skills/`; the `name` in a skill's frontmatter is its folder name.
 - Skills may link to each other's files with relative links (`../sdd-epic/format.md`). In
   the repository and in an installed `.agents/skills/` they resolve as they are.
@@ -464,7 +508,9 @@ still work: `openspec status --change`, `openspec instructions`, `openspec valid
   outside it. A link that means "read this section of another skill" cannot be bundled
   that way; copy the section instead.
 - Text taken from upstream projects is copied verbatim where possible, with a notice line
-  naming the source and the changes, and the upstream licence next to it.
+  naming the source, its licence and the changes. The licence texts are in the repository's
+  `LICENSE`; the folders in `skills/` have none, and `scripts/build.sh` adds that file to
+  every built skill.
 
 
 ### Verified so far
@@ -480,15 +526,19 @@ backlog. `sdd-epic-to-features` and `sdd-setup` have not been run yet, the `feat
 view has not been opened in Obsidian, and the Azure DevOps preset's commands have not been
 run against a real organisation (details marked *verify* in the preset).
 
+`ctx-process` and `ctx-summarize` have been run once, in Claude Code on macOS, with one Word
+file in a small test library; the skill text was corrected afterwards and not run again. They
+have not been run in GitHub Copilot or on Windows, and the PowerShell commands, PDF, Excel and
+image files, unreadable files, undo and settling a contradiction are untested.
+
 ## Credits
 
 - [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache-2.0)
   — the brainstorm, drafting and review workflows, reviewer personas, document standards
-  and drift report, and the Goldfish core mandates in the epic-layer lenses. Licence copies
-  are in `sdd-brainstorm/lenses/`, `sdd-review/`, `sdd-drift-report/`, `sdd-epic/lenses/`
-  and `sdd-epic-to-features/lenses/`.
+  and drift report, and the Goldfish core mandates in the epic-layer lenses. The
+  core mandates are also used, adapted, in the `ctx-process` reviewer.
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT) — the `tdd` skill and
-  its test and mocking guides. Licence copy in `tdd/`. Ideas adapted, not copied, for the
+  its test and mocking guides. Its licence is at the end of [LICENSE](LICENSE). Ideas adapted, not copied, for the
   epic layer: vertical slices, enablers and expand–contract (`to-tickets`); work that
   cannot be named yet kept apart from planned features, and the index-not-store rule
   (`wayfinder`); facts looked up by the agent while decisions stay with the user
@@ -501,6 +551,6 @@ run against a real organisation (details marked *verify* in the preset).
 
 ## License
 
-[Apache License 2.0](LICENSE). Files taken from other projects keep their own licence, in the
-`LICENSE` file next to them (see [Credits](#credits)). Not affiliated with Google or the
+[Apache License 2.0](LICENSE). Files taken from other projects keep their own licence, named in the
+file (see [Credits](#credits)); the MIT notice for `tdd` is at the end of `LICENSE`. Not affiliated with Google or the
 Elephant-Goldfish Model project.
